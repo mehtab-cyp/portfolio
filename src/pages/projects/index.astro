@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+---
+
+<Layout title="Projects | Portfolio">
+  <Header />
+  
+  <main class="mx-auto global-layout-width px-6 sm:px-8 py-12 side-borders">
+    <header class="mb-12 fade-up">
+      <h1 class="text-3xl font-bold font-lexend mb-4">Projects</h1>
+      <p class="text-muted-foreground">A collection of things I've built or worked on over the years.</p>
+    </header>
+
+    <div class="separator -mx-6 sm:-mx-8 mb-16"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pb-24">
+      {allProjects.map((project, index) => (
+        <ProjectCard 
+          title={project.data.title}
+          description={project.data.description}
+          tags={project.data.tags}
+          status={project.data.status}
+          github={project.data.github}
+          url={project.data.url}
+          delay={index * 100}
+        />
+      ))}
+    </div>
+  </main>
+</Layout>

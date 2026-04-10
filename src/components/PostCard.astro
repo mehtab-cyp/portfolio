@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  date: string;
+  url: string;
+  tags: string[];
+  delay?: number;
+}
+
+const { title, description, date, url, tags, delay = 0 } = Astro.props;
+---
+
+<article 
+  class="group flex flex-col sm:flex-row gap-8 sm:gap-12 items-center"
+  style={`animation-delay: ${delay}ms`}
+>
+  <div class="w-full sm:w-1/2 aspect-[16/9] overflow-hidden rounded-xl bg-muted border border-foreground/10 shadow-2xl relative">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
+    <div class="w-full h-full bg-blue-500/5 group-hover:scale-110 transition-transform duration-500">
+       <img src="/api/placeholder/400/225" alt={title} class="w-full h-full object-cover" />
+    </div>
+  </div>
+  
+  <div class="w-full sm:w-1/2 flex flex-col">
+    <div class="flex items-center gap-3 text-xs text-muted-foreground/60 font-medium mb-3">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+      <time datetime={date}>{date}</time>
+    </div>
+    <a href={url} class="group/title">
+      <h3 class="text-xl font-bold font-lexend transition-colors group-hover/title:text-blue-500 mb-3 tracking-tight">
+        {title}
+      </h3>
+      <p class="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-6">
+        {description}
+      </p>
+    </a>
+    <div class="flex flex-wrap gap-2 mb-6">
+      {tags.map(tag => (
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold text-muted-foreground bg-muted border border-foreground/10 uppercase tracking-wider">
+          # {tag}
+        </span>
+      ))}
+    </div>
+    <a href={url} class="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-blue-500 transition-colors uppercase tracking-widest group/link">
+      Read more 
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right transition-transform group-hover/link:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+</article>
